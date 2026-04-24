@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SAPHub — Your SAP Knowledge Community</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sap-blue: #0070f3;
+    --sap-dark: #0a1628;
+    --sap-accent: #00b4d8;
+    --sap-gold: #f4a942;
+    --sap-green: #22c55e;
+    --sap-red: #ef4444;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1a2332;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --nav-bg: #0a1628;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* NAV */
+  nav {
+    background: var(--nav-bg);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px; position: sticky; top: 0; z-index: 100;
+    border-bottom: 2px solid var(--sap-blue);
+  }
+  .nav-logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px; font-weight: 700; color: #fff;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--sap-accent); }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links button {
+    background: none; border: none; color: #94a3b8;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    padding: 6px 14px; border-radius: 6px; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links button:hover, .nav-links button.active {
+    background: rgba(0,112,243,0.18); color: #fff;
+  }
+  .nav-cta {
+    background: var(--sap-blue); color: #fff;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 7px 18px; border-radius: 7px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #0058c7; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0a1628 60%, #0d2347);
+    color: #fff; padding: 4rem 2rem 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(0,180,216,0.15) 0%, transparent 65%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,112,243,0.2); border: 1px solid rgba(0,112,243,0.4);
+    color: var(--sap-accent); font-size: 12px; font-weight: 500;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 1.2rem;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(28px, 5vw, 48px); font-weight: 700;
+    line-height: 1.15; margin-bottom: 1rem; position: relative;
+  }
+  .hero h1 span { color: var(--sap-accent); }
+  .hero p {
+    font-size: 16px; color: #94a3b8; max-width: 520px;
+    margin: 0 auto 2rem; line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sap-blue); color: #fff;
+    border: none; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    padding: 10px 24px; border-radius: 8px; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #0058c7; }
+  .btn-outline {
+    background: transparent; color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    padding: 10px 24px; border-radius: 8px; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--sap-accent); background: rgba(0,180,216,0.08); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center; gap: 0; flex-wrap: wrap;
+  }
+  .stat-item {
+    padding: 1.2rem 2.5rem; text-align: center;
+    border-right: 1px solid var(--border); flex: 1; min-width: 120px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--sap-blue); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTION TABS */
+  .section-tabs {
+    display: flex; gap: 8px; padding: 1.5rem 2rem 0;
+    border-bottom: 1px solid var(--border); overflow-x: auto;
+    background: var(--card);
+  }
+  .tab-btn {
+    background: none; border: none; border-bottom: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--muted); padding: 8px 16px 12px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--sap-blue); border-bottom-color: var(--sap-blue); }
+  .tab-icon { font-size: 16px; }
+
+  /* MAIN CONTENT */
+  main { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-content { display: none; }
+  .section-content.active { display: block; }
+
+  /* ERRORS SECTION */
+  .search-bar { display: flex; gap: 10px; margin-bottom: 1.5rem; }
+  .search-bar input {
+    flex: 1; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 10px 16px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    background: var(--card); color: var(--text); outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--sap-blue); }
+  .search-bar button {
+    background: var(--sap-blue); color: #fff; border: none;
+    padding: 10px 20px; border-radius: 8px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  }
+  .error-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .error-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; cursor: pointer;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    border-left: 4px solid var(--sap-red);
+  }
+  .error-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); border-color: var(--sap-blue); }
+  .error-code {
+    font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--sap-red); background: #fef2f2; display: inline-block;
+    padding: 2px 10px; border-radius: 5px; margin-bottom: 8px;
+  }
+  .error-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .error-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+  .error-module {
+    font-size: 11px; background: #eff6ff; color: var(--sap-blue);
+    padding: 2px 10px; border-radius: 20px; display: inline-block; font-weight: 500;
+  }
+  .solution-tag {
+    font-size: 11px; background: #f0fdf4; color: var(--sap-green);
+    padding: 2px 10px; border-radius: 20px; display: inline-block; margin-left: 6px; font-weight: 500;
+  }
+
+  /* BLOG SECTION */
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .blog-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: box-shadow 0.2s; cursor: pointer;
+  }
+  .blog-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  .blog-thumb {
+    height: 140px; display: flex; align-items: center; justify-content: center;
+    font-size: 40px; position: relative; overflow: hidden;
+  }
+  .blog-thumb-inner { padding: 1rem; }
+  .blog-category {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; padding: 4px 12px; border-radius: 20px;
+    display: inline-block; margin-bottom: 10px;
+  }
+  .blog-title { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+  .blog-excerpt { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+  .blog-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+  .blog-author { display: flex; align-items: center; gap: 6px; }
+  .avatar { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
+
+  /* VIDEOS SECTION */
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .video-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .video-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+  .video-thumb {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .play-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: #fff; transition: background 0.2s;
+  }
+  .video-card:hover .play-btn { background: var(--sap-blue); border-color: var(--sap-blue); }
+  .video-duration {
+    position: absolute; bottom: 10px; right: 10px;
+    background: rgba(0,0,0,0.75); color: #fff;
+    font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 4px;
+  }
+  .video-label {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--sap-gold); color: #7a3f00;
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .video-info { padding: 1rem; }
+  .video-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+  .video-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* FORUM SECTION */
+  .forum-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;
+  }
+  .forum-header h2 { font-family: 'Sora', sans-serif; font-size: 20px; font-weight: 700; }
+  .new-post-btn {
+    background: var(--sap-blue); color: #fff; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 8px 18px; border-radius: 8px; cursor: pointer;
+    display: flex; align-items: center; gap: 6px; transition: background 0.2s;
+  }
+  .new-post-btn:hover { background: #0058c7; }
+  .forum-compose {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;
+    display: none;
+  }
+  .forum-compose.open { display: block; }
+  .forum-compose input, .forum-compose textarea, .forum-compose select {
+    width: 100%; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    margin-bottom: 10px; background: var(--bg); color: var(--text); outline: none;
+    transition: border-color 0.2s;
+  }
+  .forum-compose input:focus, .forum-compose textarea:focus, .forum-compose select:focus { border-color: var(--sap-blue); }
+  .forum-compose textarea { min-height: 100px; resize: vertical; }
+  .compose-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .btn-cancel {
+    background: none; border: 1px solid var(--border); color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    padding: 7px 16px; border-radius: 7px; cursor: pointer;
+  }
+  .post-list { display: flex; flex-direction: column; gap: 12px; }
+  .post-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem; cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .post-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .post-top { display: flex; align-items: flex-start; gap: 12px; }
+  .post-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .post-body { flex: 1; }
+  .post-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .post-excerpt { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .post-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tag { font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 500; }
+  .tag-blue { background: #eff6ff; color: var(--sap-blue); }
+  .post-footer { display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--muted); }
+  .post-stat { display: flex; align-items: center; gap: 4px; }
+  .solved-badge { background: #f0fdf4; color: var(--sap-green); font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; margin-left: auto; }
+  .section-title { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .section-sub { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; }
+  .filter-row { display: flex; gap: 8px; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .filter-btn {
+    background: var(--card); border: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--muted);
+    padding: 5px 14px; border-radius: 20px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--sap-blue); color: #fff; border-color: var(--sap-blue); }
+
+  .sticky-tabs { background: var(--card); position: sticky; top: 60px; z-index: 90; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">&#9670; SAP<span>Hub</span></div>
+  <div class="nav-links">
+    <button class="active" onclick="switchTab('errors', this)">Errors</button>
+    <button onclick="switchTab('blogs', this)">Blogs</button>
+    <button onclick="switchTab('videos', this)">Videos</button>
+    <button onclick="switchTab('forum', this)">Forum</button>
+  </div>
+  <button class="nav-cta">Join Community</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">SAP Knowledge Hub</div>
+  <h1>Your go-to resource for<br><span>all things SAP</span></h1>
+  <p>Errors &amp; solutions, expert blogs, short videos, and a community forum — everything an SAP professional needs.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="switchTabByName('errors')">Browse Errors</button>
+    <button class="btn-outline" onclick="switchTabByName('forum')">Join Forum</button>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">1,240+</div><div class="stat-label">Error Solutions</div></div>
+  <div class="stat-item"><div class="stat-num">380+</div><div class="stat-label">Blog Posts</div></div>
+  <div class="stat-item"><div class="stat-num">210+</div><div class="stat-label">Video Guides</div></div>
+  <div class="stat-item"><div class="stat-num">5,800+</div><div class="stat-label">Community Members</div></div>
+</div>
+
+<div class="sticky-tabs">
+  <div class="section-tabs">
+    <button class="tab-btn active" id="tab-errors" onclick="switchTab('errors', this)"><span class="tab-icon">&#9888;</span> Errors &amp; Solutions</button>
+    <button class="tab-btn" id="tab-blogs" onclick="switchTab('blogs', this)"><span class="tab-icon">&#128221;</span> SAP Blogs</button>
+    <button class="tab-btn" id="tab-videos" onclick="switchTab('videos', this)"><span class="tab-icon">&#9654;</span> Short Videos</button>
+    <button class="tab-btn" id="tab-forum" onclick="switchTab('forum', this)"><span class="tab-icon">&#128172;</span> Forum</button>
+  </div>
+</div>
+
+<main>
+  <!-- ERRORS -->
+  <div class="section-content active" id="sec-errors">
+    <div class="section-title">SAP Errors &amp; Solutions</div>
+    <div class="section-sub">Search common SAP errors by code, module, or keyword</div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search by error code (e.g. BRAIN 001) or keyword..." id="error-search" oninput="filterErrors()"/>
+      <button onclick="filterErrors()">Search</button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterModule(this,'all')">All Modules</button>
+      <button class="filter-btn" onclick="filterModule(this,'FI')">FI / Finance</button>
+      <button class="filter-btn" onclick="filterModule(this,'MM')">MM / Materials</button>
+      <button class="filter-btn" onclick="filterModule(this,'SD')">SD / Sales</button>
+      <button class="filter-btn" onclick="filterModule(this,'ABAP')">ABAP</button>
+      <button class="filter-btn" onclick="filterModule(this,'Basis')">Basis</button>
+    </div>
+    <div class="error-grid" id="error-grid"></div>
+  </div>
+
+  <!-- BLOGS -->
+  <div class="section-content" id="sec-blogs">
+    <div class="section-title">SAP Blogs</div>
+    <div class="section-sub">Expert articles, how-tos, and insights from the SAP community</div>
+    <div class="filter-row">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Configuration</button>
+      <button class="filter-btn">Best Practices</button>
+      <button class="filter-btn">S/4HANA</button>
+      <button class="filter-btn">Integration</button>
+    </div>
+    <div class="blog-grid" id="blog-grid"></div>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="section-content" id="sec-videos">
+    <div class="section-title">Short SAP Videos</div>
+    <div class="section-sub">Quick 5–15 min explainers on SAP concepts, configurations, and tips</div>
+    <div class="video-grid" id="video-grid"></div>
+  </div>
+
+  <!-- FORUM -->
+  <div class="section-content" id="sec-forum">
+    <div class="forum-header">
+      <div>
+        <div class="section-title">Community Forum</div>
+        <div class="section-sub" style="margin-bottom:0">Post your SAP doubts and get answers from the community</div>
+      </div>
+      <button class="new-post-btn" onclick="toggleCompose()">&#43; New Post</button>
+    </div>
+    <div class="forum-compose" id="compose-box">
+      <input type="text" placeholder="Post title — describe your issue briefly" id="post-title"/>
+      <select id="post-module">
+        <option value="">Select SAP Module</option>
+        <option>FI — Financial Accounting</option>
+        <option>CO — Controlling</option>
+        <option>MM — Materials Management</option>
+        <option>SD — Sales &amp; Distribution</option>
+        <option>PP — Production Planning</option>
+        <option>ABAP — Programming</option>
+        <option>Basis — System Administration</option>
+        <option>S/4HANA</option>
+        <option>Other</option>
+      </select>
+      <textarea placeholder="Describe your issue in detail. Include error messages, steps tried, and system version..." id="post-body"></textarea>
+      <div class="compose-actions">
+        <button class="btn-cancel" onclick="toggleCompose()">Cancel</button>
+        <button class="btn-primary" onclick="submitPost()">Post to Forum</button>
+      </div>
+    </div>
+    <div class="post-list" id="post-list"></div>
+  </div>
+</main>
+
+<script>
+const errors = [
+  { code: 'BRAIN 001', title: 'Document not found in posting period', module: 'FI', desc: 'Posting period is closed or document date falls outside allowed period range.', solved: true },
+  { code: 'M7 021', title: 'Deficit of SL stock type', module: 'MM', desc: 'Insufficient stock available in the specified storage location for goods movement.', solved: true },
+  { code: 'VF 073', title: 'Billing document cannot be released to accounting', module: 'SD', desc: 'Account determination issue or missing G/L account in billing document.', solved: true },
+  { code: 'ABAP 4', title: 'Runtime error: COMPUTE_INT_ZERODIVIDE', module: 'ABAP', desc: 'Division by zero in ABAP code. Check variables before arithmetic operations.', solved: true },
+  { code: 'SM 36', title: 'Background job scheduling failed', module: 'Basis', desc: 'Job class or server group not configured correctly for background scheduling.', solved: false },
+  { code: 'CO 130', title: 'Cost center locked for posting', module: 'FI', desc: 'The target cost center is locked for actual postings in the current period.', solved: true },
+];
+
+const blogs = [
+  { cat: 'S/4HANA', catColor: '#1e40af', catBg: '#dbeafe', title: 'Migrating from ECC to S/4HANA: A Practical Guide', excerpt: 'Step-by-step walkthrough of the migration process, common pitfalls, and how to prepare your data landscape.', author: 'Ravi K.', authorBg: '#1e40af', authorFg: '#dbeafe', date: 'Apr 18, 2026', read: '8 min', emoji: '&#128200;', thumbBg: '#1e3a5f' },
+  { cat: 'Configuration', catColor: '#065f46', catBg: '#d1fae5', title: 'Configuring Automatic Payment Program (F110) in SAP FI', excerpt: 'Complete guide to setting up vendor payment runs with proper house bank and payment method configuration.', author: 'Sneha M.', authorBg: '#065f46', authorFg: '#d1fae5', date: 'Apr 14, 2026', read: '12 min', emoji: '&#128181;', thumbBg: '#064e3b' },
+  { cat: 'Best Practices', catColor: '#7c3aed', catBg: '#ede9fe', title: 'SAP MM: Best Practices for Purchase Order Processing', excerpt: 'Optimize your procurement workflow with these proven MM configuration and process best practices.', author: 'Arjun T.', authorBg: '#7c3aed', authorFg: '#ede9fe', date: 'Apr 10, 2026', read: '6 min', emoji: '&#128230;', thumbBg: '#3b0764' },
+  { cat: 'Integration', catColor: '#9a3412', catBg: '#ffedd5', title: 'SAP PI/PO vs SAP Integration Suite: What to Choose?', excerpt: "A detailed comparison of SAP's middleware options to help architects and consultants make the right call.", author: 'Divya R.', authorBg: '#9a3412', authorFg: '#ffedd5', date: 'Apr 7, 2026', read: '10 min', emoji: '&#128279;', thumbBg: '#7c2d12' },
+];
+
+const videos = [
+  { title: 'SAP FICO End to End Configuration — Part 1', duration: '14:22', module: 'FI/CO', views: '12.4K', label: 'New', thumbColor: '#1e3a5f' },
+  { title: 'How to Debug ABAP Programs Step by Step', duration: '9:45', module: 'ABAP', views: '8.1K', label: 'Popular', thumbColor: '#3b0764' },
+  { title: 'SAP MM Goods Receipt Process Explained', duration: '11:30', module: 'MM', views: '6.8K', label: 'Beginner', thumbColor: '#064e3b' },
+  { title: 'S/4HANA Fiori Launchpad Quick Setup', duration: '7:15', module: 'Basis', views: '5.2K', label: 'New', thumbColor: '#7c2d12' },
+  { title: 'SAP SD Order to Cash Cycle Overview', duration: '13:10', module: 'SD', views: '9.3K', label: 'Popular', thumbColor: '#1e3a5f' },
+  { title: 'Understanding Table Joins in SAP ABAP', duration: '8:55', module: 'ABAP', views: '7.6K', label: 'Beginner', thumbColor: '#064e3b' },
+];
+
+const posts = [
+  { title: 'Error M7 021 during goods receipt — stock shows 0 but system throws deficit error', module: 'MM', excerpt: 'We have stock available in MMBE but during MIGO goods receipt we are getting M7 021 deficit error. Client is stuck urgently.', tags: ['MM', 'MIGO', 'Stock'], replies: 7, views: 143, solved: true, author: 'PK', bg: '#1e40af', fg: '#dbeafe', ago: '2h ago' },
+  { title: 'F110 automatic payment not picking vendor invoices', module: 'FI', excerpt: 'Running F110 for vendor payments. Proposal runs but no invoices are selected despite open items visible in FBL1N.', tags: ['FI', 'F110', 'Payment'], replies: 4, views: 98, solved: false, author: 'SR', bg: '#065f46', fg: '#d1fae5', ago: '5h ago' },
+  { title: 'How to add custom fields to standard SAP purchase order output?', module: 'ABAP', excerpt: 'Need to add a few custom fields to the PO print output (ME9F). Which user exit or BADI should I use for this?', tags: ['ABAP', 'MM', 'Output'], replies: 12, views: 201, solved: true, author: 'DT', bg: '#7c3aed', fg: '#ede9fe', ago: '1d ago' },
+  { title: 'S/4HANA 2023 — Fiori app not loading after transport', module: 'Basis', excerpt: 'After transporting Fiori configuration from QAS to PRD, the app tiles show but clicking gives a blank screen.', tags: ['Basis', 'Fiori', 'S/4HANA'], replies: 3, views: 67, solved: false, author: 'AN', bg: '#9a3412', fg: '#ffedd5', ago: '2d ago' },
+];
+
+function renderErrors(list) {
+  const grid = document.getElementById('error-grid');
+  grid.innerHTML = (list || errors).map(e => `
+    <div class="error-card">
+      <div class="error-code">${e.code}</div>
+      <div class="error-title">${e.title}</div>
+      <div class="error-desc">${e.desc}</div>
+      <span class="error-module">${e.module}</span>
+      ${e.solved ? '<span class="solution-tag">&#10003; Solution Available</span>' : ''}
+    </div>
+  `).join('') || '<p style="color:var(--muted);font-size:14px;padding:1rem 0">No errors found.</p>';
+}
+
+function renderBlogs() {
+  document.getElementById('blog-grid').innerHTML = blogs.map(b => `
+    <div class="blog-card">
+      <div class="blog-thumb" style="background:${b.thumbBg}">
+        <span style="font-size:48px">${b.emoji}</span>
+      </div>
+      <div class="blog-thumb-inner">
+        <span class="blog-category" style="background:${b.catBg};color:${b.catColor}">${b.cat}</span>
+        <div class="blog-title">${b.title}</div>
+        <div class="blog-excerpt">${b.excerpt}</div>
+        <div class="blog-meta">
+          <div class="blog-author">
+            <div class="avatar" style="background:${b.authorBg};color:${b.authorFg}">${b.author.split(' ').map(x=>x[0]).join('')}</div>
+            ${b.author}
+          </div>
+          <span>${b.date} &middot; ${b.read} read</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderVideos() {
+  document.getElementById('video-grid').innerHTML = videos.map(v => `
+    <div class="video-card">
+      <div class="video-thumb" style="background:${v.thumbColor}">
+        <div class="play-btn">&#9654;</div>
+        <div class="video-duration">${v.duration}</div>
+        <div class="video-label">${v.label}</div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta"><span>${v.module}</span><span>${v.views} views</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPosts(list) {
+  document.getElementById('post-list').innerHTML = (list || posts).map(p => `
+    <div class="post-card">
+      <div class="post-top">
+        <div class="post-avatar" style="background:${p.bg};color:${p.fg}">${p.author}</div>
+        <div class="post-body">
+          <div class="post-title">${p.title}</div>
+          <div class="post-excerpt">${p.excerpt}</div>
+          <div class="post-tags">${p.tags.map(t=>`<span class="tag tag-blue">${t}</span>`).join('')}</div>
+          <div class="post-footer">
+            <span class="post-stat">&#128172; ${p.replies} replies</span>
+            <span class="post-stat">&#128065; ${p.views} views</span>
+            <span>${p.ago}</span>
+            ${p.solved ? '<span class="solved-badge">&#10003; Solved</span>' : ''}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+let activeModule = 'all';
+
+function filterModule(btn, mod) {
+  document.querySelectorAll('.filter-row .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeModule = mod;
+  filterErrors();
+}
+
+function filterErrors() {
+  const q = document.getElementById('error-search').value.toLowerCase();
+  const filtered = errors.filter(e => {
+    const matchMod = activeModule === 'all' || e.module === activeModule;
+    const matchQ = !q || e.code.toLowerCase().includes(q) || e.title.toLowerCase().includes(q) || e.module.toLowerCase().includes(q);
+    return matchMod && matchQ;
+  });
+  renderErrors(filtered);
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.section-content').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function switchTabByName(name) {
+  switchTab(name, null);
+}
+
+function toggleCompose() {
+  document.getElementById('compose-box').classList.toggle('open');
+}
+
+function submitPost() {
+  const title = document.getElementById('post-title').value.trim();
+  const module = document.getElementById('post-module').value;
+  const body = document.getElementById('post-body').value.trim();
+  if (!title || !body) { alert('Please fill in the title and description.'); return; }
+  const colors = [
+    { bg: '#1e40af', fg: '#dbeafe' }, { bg: '#065f46', fg: '#d1fae5' },
+    { bg: '#7c3aed', fg: '#ede9fe' }, { bg: '#9a3412', fg: '#ffedd5' }
+  ];
+  const c = colors[Math.floor(Math.random() * colors.length)];
+  posts.unshift({
+    title, module: module || 'General',
+    excerpt: body.slice(0, 120) + (body.length > 120 ? '...' : ''),
+    tags: [module ? module.split('—')[0].trim() : 'General'],
+    replies: 0, views: 1, solved: false,
+    author: 'ME', bg: c.bg, fg: c.fg, ago: 'just now'
+  });
+  renderPosts();
+  toggleCompose();
+  document.getElementById('post-title').value = '';
+  document.getElementById('post-body').value = '';
+  document.getElementById('post-module').value = '';
+}
+
+renderErrors();
+renderBlogs();
+renderVideos();
+renderPosts();
+</script>
+</body>
+</html>
